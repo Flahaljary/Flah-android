@@ -60,6 +60,7 @@
       line-height: 1.7;
       display: flex;
       flex-direction: column;
+      padding-bottom: 4.5rem;
     }
 
     .icon {
@@ -768,12 +769,21 @@
     }
 
     footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
       text-align: center;
-      padding: 1.1rem 1rem;
+      padding: 0.85rem 1rem;
+      background: rgba(12, 23, 18, 0.94);
+      backdrop-filter: blur(10px);
       color: var(--muted);
       font-size: 0.88rem;
       border-top: 1px solid var(--border);
     }
+
+    [data-theme="light"] footer { background: rgba(255, 255, 255, 0.95); }
   </style>
 </head>
 <body>
@@ -1047,7 +1057,7 @@
     </div>
   </div>
 
-  <footer>رفيقي في رمضان — صدقة جارية ورفيق يومي للطاعة.</footer>
+  <footer>رفيقي في رمضان - صدقة جارية ورفيق يومي للطاعة</footer>
 
   <script>
     (function () {
@@ -1106,7 +1116,7 @@
       function setTheme(theme) {
         const next = theme === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", next);
-        themeLabel.textContent = next === "light" ? "الوضع الداكن" : "الوضع الفاتح";
+        themeLabel.textContent = next === "light" ? "داكن" : "فاتح";
         storage.set("rafiq_theme", next);
       }
       setTheme(storage.get("rafiq_theme") || "dark");
@@ -1522,7 +1532,7 @@
           ayahsDiv.className = "ayahs";
           ayahsDiv.style.setProperty("--quran-scale", String(quranScale));
 
-          const basmalaRegex = /^[\s\u064B-\u065F\u0670\u06D6-\u06ED]*ب[\u064B-\u065F\u0670]*س[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ه[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ر[\u064B-\u065F\u0670]*ح[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670\u06E5]*ن[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ر[\u064B-\u065F\u0670]*ح[\u064B-\u065F\u0670]*ي[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670\u06D6-\u06ED]*\s*/u;
+          const basmalaRegex = /^[\s\u064B-\u065F\u0670\u06D6-\u06ED]*ب[\u064B-\u065F\u0670]*س[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ه[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ر[\u064B-\u065F\u0670]*ح[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670]*ن[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ر[\u064B-\u065F\u0670]*ح[\u064B-\u065F\u0670]*ي[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670\u06D6-\u06ED]*\s*/u;
 
           let targetEl = null;
 
