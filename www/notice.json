@@ -1,8 +1,12 @@
 {
   "enabled": true,
-  "mode": "video",
-  "title": "درس اليوم",
-  "body": "فضل الصيام",
-  "videoUrl": "https://youtu.be/THsKLqhm9UU?si=sy7NQT4IWeM0ktGs",
+  "mode": "countdown",
+  "badge": "",
+  "title": "",
+  "body": "",
+  "targetDate": "2027-02-08T00:00:00Z",
+  "countdownLabel": "العد التنازلي لرمضان 2027",
+  "buttonText": "",
+  "buttonUrl": "",
   "updatedAt": "2026-12-24"
 }
