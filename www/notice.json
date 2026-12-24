@@ -1,13 +1,12 @@
-
 {
   "enabled": true,
-  "mode": "message",
-  "badge": "موقع الطقس",
-  "title": "لعرض حاله الطقس",
+  "mode": "countdown",
+  "badge": "",
+  "title": "",
   "body": "",
   "targetDate": "2027-02-08T00:00:00Z",
   "countdownLabel": "العد التنازلي لرمضان 2027",
-  "buttonText": "اضغط هنا",
-  "buttonUrl": "https://flah.cc.cd",
+  "buttonText": "",
+  "buttonUrl": "",
   "updatedAt": "2026-12-24"
 }
