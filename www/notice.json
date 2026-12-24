@@ -1,12 +1,12 @@
 {
   "enabled": true,
-  "mode": "greeting",
-  "badge": "موقع الطقس",
-  "title": "flah.cc.cd",
-  "body": "عرض لحظي الطقس في جميع مدن السودان",
+  "mode": "countdown",
+  "badge": "",
+  "title": "",
+  "body": "",
   "targetDate": "2027-02-08T00:00:00Z",
-  "countdownLabel": "اضغط للزيارة",
-  "buttonText": "اضغط هنها",
-  "buttonUrl": "flah.cc.cd",
+  "countdownLabel": "العد التنازلي لرمضان 2027",
+  "buttonText": "",
+  "buttonUrl": "",
   "updatedAt": "2026-12-24"
 }
