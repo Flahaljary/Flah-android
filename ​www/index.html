@@ -1053,6 +1053,18 @@
     (function () {
       "use strict";
 
+      const storage = {
+        get(key) {
+          try { return localStorage.getItem(key); } catch (e) { return null; }
+        },
+        set(key, val) {
+          try { localStorage.setItem(key, val); } catch (e) {}
+        },
+        remove(key) {
+          try { localStorage.removeItem(key); } catch (e) {}
+        }
+      };
+
       const now = new Date();
       const todayKey = [
         now.getFullYear(),
@@ -1074,10 +1086,10 @@
       }
 
       function getReports() {
-        try { return JSON.parse(localStorage.getItem("rafiq_reports_v2") || "{}"); } catch (e) { return {}; }
+        try { return JSON.parse(storage.get("rafiq_reports_v2") || "{}"); } catch (e) { return {}; }
       }
       function saveReports(reports) {
-        try { localStorage.setItem("rafiq_reports_v2", JSON.stringify(reports)); } catch (e) {}
+        storage.set("rafiq_reports_v2", JSON.stringify(reports));
       }
       function ensureTodayReport() {
         const reports = getReports();
@@ -1095,11 +1107,9 @@
         const next = theme === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", next);
         themeLabel.textContent = next === "light" ? "الوضع الداكن" : "الوضع الفاتح";
-        try { localStorage.setItem("rafiq_theme", next); } catch (e) {}
+        storage.set("rafiq_theme", next);
       }
-      let savedTheme = "dark";
-      try { savedTheme = localStorage.getItem("rafiq_theme") || "dark"; } catch (e) {}
-      setTheme(savedTheme);
+      setTheme(storage.get("rafiq_theme") || "dark");
       themeToggle.addEventListener("click", () => {
         setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
@@ -1127,29 +1137,29 @@
         nameInput.focus();
       }
 
-      let savedName = "";
-      try { savedName = localStorage.getItem("rafiq_user_name") || ""; } catch (e) {}
-      if (savedName.trim()) showDashboard(savedName.trim());
+      const savedName = (storage.get("rafiq_user_name") || "").trim();
+      if (savedName) showDashboard(savedName);
 
       nameForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const clean = nameInput.value.trim();
         if (!clean) return;
-        try { localStorage.setItem("rafiq_user_name", clean); } catch (e) {}
+        storage.set("rafiq_user_name", clean);
         showDashboard(clean);
       });
 
       editNameHeader.addEventListener("click", () => {
-        let current = "";
-        try { current = localStorage.getItem("rafiq_user_name") || ""; } catch (e) {}
-        showGate(current);
+        showGate(storage.get("rafiq_user_name") || "");
       });
 
       /* التاريخ الهجري والميلادي */
       const gregorianEl = document.getElementById("gregorian-date");
       const hijriEls = document.querySelectorAll(".hijri-sync");
 
-      function setHijriText(val) { hijriEls.forEach((el) => { el.textContent = val; }); }
+      function setHijriText(val) {
+        hijriEls.forEach((el) => { el.textContent = val; });
+        storage.set("rafiq_hijri_cache", val);
+      }
 
       try {
         gregorianEl.textContent = new Intl.DateTimeFormat("ar-SA-u-ca-gregory", {
@@ -1157,11 +1167,18 @@
         }).format(now);
       } catch (e) { gregorianEl.textContent = now.toLocaleDateString("ar"); }
 
+      const cachedHijri = storage.get("rafiq_hijri_cache");
+      if (cachedHijri) {
+        hijriEls.forEach((el) => { el.textContent = cachedHijri; });
+      }
+
       try {
         setHijriText(new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
           day: "numeric", month: "long", year: "numeric"
         }).format(now));
-      } catch (e) { setHijriText("—"); }
+      } catch (e) {
+        if (!cachedHijri) hijriEls.forEach((el) => { el.textContent = "—"; });
+      }
 
       /* عداد رمضان 2027 التنازلي */
       const ramadan2027Target = new Date("2027-02-08T00:00:00Z").getTime();
@@ -1224,7 +1241,7 @@
       const khatmaPercent = document.getElementById("khatma-percent");
       const khatmaFill = document.getElementById("khatma-fill");
       let doneJuz = [];
-      try { doneJuz = JSON.parse(localStorage.getItem("rafiq_juz") || "[]"); } catch (e) { doneJuz = []; }
+      try { doneJuz = JSON.parse(storage.get("rafiq_juz") || "[]"); } catch (e) { doneJuz = []; }
 
       function renderJuz() {
         juzGrid.innerHTML = "";
@@ -1243,7 +1260,7 @@
               doneJuz.push(i);
               if (!todayJuz.includes(i)) todayJuz.push(i);
             }
-            try { localStorage.setItem("rafiq_juz", JSON.stringify(doneJuz)); } catch (e) {}
+            storage.set("rafiq_juz", JSON.stringify(doneJuz));
             saveReports(reports);
             renderJuz();
           });
@@ -1287,7 +1304,7 @@
       }
       renderChecklist();
 
-      /* مواقيت الصلاة */
+      /* مواقيت الصلاة (أونلاين + كاش محلي) */
       const prayersGrid = document.getElementById("prayers-grid");
       const cityBtns = document.querySelectorAll(".city-btn");
       const cities = {
@@ -1299,32 +1316,49 @@
         ["Asr", "العصر"], ["Maghrib", "المغرب"], ["Isha", "العشاء"]
       ];
 
+      function renderPrayersTimings(t) {
+        prayersGrid.innerHTML = "";
+        pLabels.forEach(([k, lbl]) => {
+          const box = document.createElement("div");
+          box.className = "prayer-box";
+          const n = document.createElement("div");
+          n.textContent = lbl;
+          const tm = document.createElement("div");
+          tm.className = "prayer-time";
+          tm.textContent = (t[k] || "--:--").split(" ")[0];
+          box.appendChild(n);
+          box.appendChild(tm);
+          prayersGrid.appendChild(box);
+        });
+      }
+
       async function loadPrayers(key) {
         const cfg = cities[key];
-        prayersGrid.innerHTML = '<div class="sub-dates">جاري التحميل...</div>';
+        const cacheKey = `rafiq_prayers_${key}`;
+        let cached = null;
+        try { cached = JSON.parse(storage.get(cacheKey) || "null"); } catch (e) { cached = null; }
+
+        if (cached && cached.timings) {
+          renderPrayersTimings(cached.timings);
+        } else {
+          prayersGrid.innerHTML = '<div class="sub-dates">جاري التحميل...</div>';
+        }
+
         try {
           const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(cfg.city)}&country=${encodeURIComponent(cfg.country)}&method=${cfg.method}`);
+          if (!res.ok) throw new Error("network");
           const data = await res.json();
           const t = data.data.timings;
+          storage.set(cacheKey, JSON.stringify({ timings: t, date: todayKey }));
           if (data.data.date && data.data.date.hijri) {
             const h = data.data.date.hijri;
             setHijriText(`${h.day} ${h.month.ar} ${h.year} هـ`);
           }
-          prayersGrid.innerHTML = "";
-          pLabels.forEach(([k, lbl]) => {
-            const box = document.createElement("div");
-            box.className = "prayer-box";
-            const n = document.createElement("div");
-            n.textContent = lbl;
-            const tm = document.createElement("div");
-            tm.className = "prayer-time";
-            tm.textContent = (t[k] || "--:--").split(" ")[0];
-            box.appendChild(n);
-            box.appendChild(tm);
-            prayersGrid.appendChild(box);
-          });
+          renderPrayersTimings(t);
         } catch (e) {
-          prayersGrid.innerHTML = '<div class="sub-dates">تعذر جلب المواقيت حالياً.</div>';
+          if (!cached || !cached.timings) {
+            prayersGrid.innerHTML = '<div class="sub-dates">تعذر جلب المواقيت حالياً (لا يوجد اتصال أو نسخة محفوظة).</div>';
+          }
         }
       }
       cityBtns.forEach((b) => b.addEventListener("click", () => {
@@ -1334,7 +1368,7 @@
       }));
       loadPrayers("khartoum");
 
-      /* المصحف + تكبير حتى 210% + متابعة القراءة + حفظ الآية بإطار زجاجي أخضر */
+      /* المصحف (محلي أولاً بدون إنترنت + fallback للإنترنت) */
       const surahSelect = document.getElementById("surah-select");
       const continueReadingBtn = document.getElementById("continue-reading-btn");
       const mushafBox = document.getElementById("mushaf-box");
@@ -1351,7 +1385,7 @@
 
       let savedBookmark = null;
       try {
-        const raw = localStorage.getItem("rafiq_quran_bookmark");
+        const raw = storage.get("rafiq_quran_bookmark");
         if (raw) savedBookmark = JSON.parse(raw);
       } catch (e) { savedBookmark = null; }
 
@@ -1366,7 +1400,7 @@
 
       let quranScale = 1;
       try {
-        const savedScale = parseFloat(localStorage.getItem("rafiq_quran_scale") || "1");
+        const savedScale = parseFloat(storage.get("rafiq_quran_scale") || "1");
         if (!Number.isNaN(savedScale) && savedScale >= 0.8 && savedScale <= 2.1) quranScale = savedScale;
       } catch (e) {}
 
@@ -1374,7 +1408,7 @@
         const ayahsEl = mushafBox.querySelector(".ayahs");
         if (ayahsEl) ayahsEl.style.setProperty("--quran-scale", String(quranScale));
         zoomLabel.textContent = Math.round(quranScale * 100) + "%";
-        try { localStorage.setItem("rafiq_quran_scale", String(quranScale)); } catch (e) {}
+        storage.set("rafiq_quran_scale", String(quranScale));
       }
 
       zoomInBtn.addEventListener("click", () => {
@@ -1406,7 +1440,7 @@
       modalSaveBtn.addEventListener("click", () => {
         if (!pendingBookmark) return;
         savedBookmark = { ...pendingBookmark };
-        try { localStorage.setItem("rafiq_quran_bookmark", JSON.stringify(savedBookmark)); } catch (e) {}
+        storage.set("rafiq_quran_bookmark", JSON.stringify(savedBookmark));
         updateBookmarkStatus();
         syncBookmarkHighlight();
         closeBookmarkModal();
@@ -1422,10 +1456,22 @@
         });
       }
 
+      async function fetchJsonLocalFirst(localUrl, remoteUrl) {
+        try {
+          const localRes = await fetch(localUrl);
+          if (localRes.ok) return await localRes.json();
+        } catch (e) {}
+        const remoteRes = await fetch(remoteUrl);
+        if (!remoteRes.ok) throw new Error("fetch_failed");
+        return await remoteRes.json();
+      }
+
       async function initSurahs() {
         try {
-          const res = await fetch("https://api.alquran.cloud/v1/surah");
-          const data = await res.json();
+          const data = await fetchJsonLocalFirst(
+            "./assets/quran/surahs.json",
+            "https://api.alquran.cloud/v1/surah"
+          );
           surahSelect.innerHTML = "";
           data.data.forEach((s) => {
             const opt = document.createElement("option");
@@ -1447,8 +1493,11 @@
       async function loadSurah(num, targetAyah) {
         mushafBox.innerHTML = '<div class="sub-dates">جاري جلب السورة...</div>';
         try {
-          const res = await fetch(`https://api.alquran.cloud/v1/surah/${encodeURIComponent(num)}/quran-uthmani`);
-          const data = await res.json();
+          const safeNum = encodeURIComponent(num);
+          const data = await fetchJsonLocalFirst(
+            `./assets/quran/surah-${safeNum}.json`,
+            `https://api.alquran.cloud/v1/surah/${safeNum}/quran-uthmani`
+          );
           const surah = data.data;
           mushafBox.innerHTML = "";
 
@@ -1535,7 +1584,7 @@
               if (span.classList.contains("bookmarked")) {
                 span.classList.remove("bookmarked");
                 savedBookmark = null;
-                try { localStorage.removeItem("rafiq_quran_bookmark"); } catch (e) {}
+                storage.remove("rafiq_quran_bookmark");
                 updateBookmarkStatus();
               }
             });
@@ -1667,8 +1716,7 @@
       const tasbihReset = document.getElementById("tasbih-reset");
 
       let currentCount = 0;
-      let total = 0;
-      try { total = parseInt(localStorage.getItem("rafiq_tasbih_total") || "0", 10) || 0; } catch (e) {}
+      let total = parseInt(storage.get("rafiq_tasbih_total") || "0", 10) || 0;
       tasbihTotalEl.textContent = String(total);
 
       function updateTodayTasbihDisplay() {
@@ -1691,7 +1739,7 @@
         total += 1;
         tasbihBtn.textContent = String(currentCount);
         tasbihTotalEl.textContent = String(total);
-        try { localStorage.setItem("rafiq_tasbih_total", String(total)); } catch (e) {}
+        storage.set("rafiq_tasbih_total", String(total));
 
         const reports = ensureTodayReport();
         if (!reports[todayKey].tasbih) reports[todayKey].tasbih = {};
