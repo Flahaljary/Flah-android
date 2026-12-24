@@ -125,7 +125,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem 1rem 2.5rem;
+      padding: 2rem 1rem 4.6rem;
     }
 
     .gate-card {
@@ -190,10 +190,10 @@
       margin-bottom: 1.25rem;
     }
 
-    main { flex: 1; padding: 1.5rem 0 3rem; display: none; }
+    main { flex: 1; padding: 2.35rem 0 4.6rem; display: none; }
     main.active { display: block; }
 
-    .hero-welcome { text-align: center; margin-bottom: 1.25rem; }
+    .hero-welcome { text-align: center; margin-top: 0.45rem; margin-bottom: 1.25rem; }
 
     .hero-welcome h1 {
       font-family: "Amiri", serif;
@@ -756,11 +756,22 @@
     }
 
     footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      background: rgba(12, 23, 18, 0.94);
+      backdrop-filter: blur(10px);
       text-align: center;
-      padding: 1.1rem 1rem;
+      padding: 0.75rem 1rem;
       color: var(--muted);
       font-size: 0.88rem;
       border-top: 1px solid var(--border);
+    }
+
+    [data-theme="light"] footer {
+      background: rgba(255, 255, 255, 0.94);
     }
   </style>
 </head>
@@ -780,7 +791,7 @@
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
           </svg>
-          <span id="theme-label">الوضع الفاتح</span>
+          <span id="theme-label">فاتح</span>
         </button>
       </div>
     </div>
@@ -1073,7 +1084,7 @@
       function setTheme(theme) {
         const next = theme === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", next);
-        themeLabel.textContent = next === "light" ? "الوضع الداكن" : "الوضع الفاتح";
+        themeLabel.textContent = next === "light" ? "داكن" : "فاتح";
         try { localStorage.setItem("rafiq_theme", next); } catch (e) {}
       }
       let savedTheme = "dark";
