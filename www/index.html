@@ -60,7 +60,6 @@
       line-height: 1.7;
       display: flex;
       flex-direction: column;
-      padding-bottom: 4.5rem;
     }
 
     .icon {
@@ -121,7 +120,6 @@
 
     .chip-btn:hover { border-color: var(--gold); }
 
-    /* شاشة الدخول بالاسم */
     .name-gate {
       flex: 1;
       display: flex;
@@ -192,7 +190,6 @@
       margin-bottom: 1.25rem;
     }
 
-    /* المحتوى الرئيسي */
     main { flex: 1; padding: 1.5rem 0 3rem; display: none; }
     main.active { display: block; }
 
@@ -213,7 +210,6 @@
     .hero-welcome h1 span { color: var(--gold); }
     .sub-dates { color: var(--muted); font-size: 0.95rem; margin-top: 0.25rem; }
 
-    /* بطاقة التاريخ الهجري والعد التنازلي لرمضان 2027 */
     .countdown-card {
       background: linear-gradient(160deg, var(--surface-2), var(--surface));
       border: 1px solid var(--border);
@@ -268,7 +264,6 @@
     .time-lbl { font-size: 0.84rem; color: var(--muted); margin-top: 0.2rem; }
     .countdown-note { font-size: 0.82rem; color: var(--muted); }
 
-    /* شريط التصنيفات الأربعة */
     .tabs-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -302,7 +297,6 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
-    /* البطاقات المربعة الصغيرة في الرئيسية */
     .home-cards-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -394,7 +388,6 @@
 
     .card-title { font-size: 1.15rem; font-weight: 800; color: var(--gold); }
 
-    /* تصنيفات الأذكار الداخلية */
     .sub-tabs {
       display: flex;
       gap: 0.5rem;
@@ -420,7 +413,6 @@
       border-color: var(--gold);
     }
 
-    /* ختم القرآن وصلوات اليوم */
     .progress-track {
       height: 10px;
       background: var(--surface-2);
@@ -474,7 +466,6 @@
 
     .check-item.done { border-color: var(--accent); color: var(--accent); }
 
-    /* مواقيت الصلاة */
     .city-row { display: flex; gap: 0.6rem; margin-bottom: 1rem; flex-wrap: wrap; }
     .city-btn {
       flex: 1;
@@ -506,7 +497,6 @@
 
     .prayer-time { font-size: 1.2rem; font-weight: 800; color: var(--gold); direction: ltr; unicode-bidi: isolate; }
 
-    /* المصحف وأدوات التكبير والتصغير */
     .quran-bar { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
     select {
       flex: 1;
@@ -618,7 +608,6 @@
       margin: 0 0.22rem;
     }
 
-    /* قائمة الضغط المطول على الآية */
     .bookmark-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -673,7 +662,6 @@
       cursor: pointer;
     }
 
-    /* الأدعية والأذكار والتسبيح */
     .dhikr-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.8rem; }
     .dhikr-card {
       background: var(--surface-2);
@@ -714,7 +702,6 @@
       white-space: nowrap;
     }
 
-    /* التقرير الكامل */
     .report-day {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -769,21 +756,12 @@
     }
 
     footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 35;
       text-align: center;
-      padding: 0.85rem 1rem;
-      background: rgba(12, 23, 18, 0.94);
-      backdrop-filter: blur(10px);
+      padding: 1.1rem 1rem;
       color: var(--muted);
       font-size: 0.88rem;
       border-top: 1px solid var(--border);
     }
-
-    [data-theme="light"] footer { background: rgba(255, 255, 255, 0.95); }
   </style>
 </head>
 <body>
@@ -802,13 +780,12 @@
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
           </svg>
-          <span id="theme-label">فاتح</span>
+          <span id="theme-label">الوضع الفاتح</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- شاشة الدخول بالاسم -->
   <section id="name-gate" class="name-gate">
     <form id="name-form" class="gate-card">
       <div class="gate-badge">رمضان مبارك</div>
@@ -819,19 +796,20 @@
 
       <div class="countdown-card" style="margin-bottom:0;">
         <div class="hijri-above">التاريخ الهجري: <span class="hijri-sync">جاري التحميل...</span></div>
-        <div class="countdown-heading">العد التنازلي لرمضان 2027</div>
-        <div class="countdown-grid">
-          <div class="time-box"><div class="time-num cd-days">00</div><div class="time-lbl">يوم</div></div>
-          <div class="time-box"><div class="time-num cd-hours">00</div><div class="time-lbl">ساعة</div></div>
-          <div class="time-box"><div class="time-num cd-mins">00</div><div class="time-lbl">دقيقة</div></div>
-          <div class="time-box"><div class="time-num cd-secs">00</div><div class="time-lbl">ثانية</div></div>
+        <div class="remote-card-content">
+          <div class="countdown-heading">العد التنازلي لرمضان 2027</div>
+          <div class="countdown-grid">
+            <div class="time-box"><div class="time-num cd-days">00</div><div class="time-lbl">يوم</div></div>
+            <div class="time-box"><div class="time-num cd-hours">00</div><div class="time-lbl">ساعة</div></div>
+            <div class="time-box"><div class="time-num cd-mins">00</div><div class="time-lbl">دقيقة</div></div>
+            <div class="time-box"><div class="time-num cd-secs">00</div><div class="time-lbl">ثانية</div></div>
+          </div>
+          <p class="countdown-note">* تقديري حسب الرؤية الشرعية (± يوم).</p>
         </div>
-        <p class="countdown-note">* تقديري حسب الرؤية الشرعية (± يوم).</p>
       </div>
     </form>
   </section>
 
-  <!-- الصفحة الرئيسية -->
   <main id="dashboard" class="container">
     <div class="hero-welcome">
       <h1>
@@ -845,17 +823,18 @@
 
     <section class="countdown-card" aria-label="العد التنازلي لرمضان 2027">
       <div class="hijri-above">التاريخ الهجري: <span class="hijri-sync">جاري التحميل...</span></div>
-      <div class="countdown-heading">العد التنازلي لرمضان 2027</div>
-      <div class="countdown-grid">
-        <div class="time-box"><div class="time-num cd-days">00</div><div class="time-lbl">يوم</div></div>
-        <div class="time-box"><div class="time-num cd-hours">00</div><div class="time-lbl">ساعة</div></div>
-        <div class="time-box"><div class="time-num cd-mins">00</div><div class="time-lbl">دقيقة</div></div>
-        <div class="time-box"><div class="time-num cd-secs">00</div><div class="time-lbl">ثانية</div></div>
+      <div class="remote-card-content">
+        <div class="countdown-heading">العد التنازلي لرمضان 2027</div>
+        <div class="countdown-grid">
+          <div class="time-box"><div class="time-num cd-days">00</div><div class="time-lbl">يوم</div></div>
+          <div class="time-box"><div class="time-num cd-hours">00</div><div class="time-lbl">ساعة</div></div>
+          <div class="time-box"><div class="time-num cd-mins">00</div><div class="time-lbl">دقيقة</div></div>
+          <div class="time-box"><div class="time-num cd-secs">00</div><div class="time-lbl">ثانية</div></div>
+        </div>
+        <p class="countdown-note">* التاريخ التقديري لبداية رمضان 2027 (1448 هـ) وقد يتغير ± يوم حسب الرؤية الشرعية.</p>
       </div>
-      <p class="countdown-note">* التاريخ التقديري لبداية رمضان 2027 (1448 هـ) وقد يتغير ± يوم حسب الرؤية الشرعية.</p>
     </section>
 
-    <!-- التصنيفات الأربعة فقط -->
     <div class="tabs-bar" role="tablist">
       <button id="home-tab-btn" class="tab-btn active" data-panel="home" type="button">الرئيسية</button>
       <button class="tab-btn" data-panel="prayers" type="button">مواقيت الصلاة</button>
@@ -863,7 +842,6 @@
       <button class="tab-btn" data-panel="report" type="button">التقرير الكامل</button>
     </div>
 
-    <!-- 1. الرئيسية -->
     <section id="home" class="panel active">
       <div id="home-cards-grid" class="home-cards-grid">
         <button class="mini-square-card" data-open="view-quran" type="button">
@@ -909,7 +887,6 @@
         </button>
       </div>
 
-      <!-- محتوى بطاقة المصحف الشريف -->
       <div id="view-quran" class="subview">
         <button class="back-btn" type="button">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -947,7 +924,6 @@
         </div>
       </div>
 
-      <!-- محتوى بطاقة التسبيح -->
       <div id="view-tasbih" class="subview">
         <button class="back-btn" type="button">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -973,7 +949,6 @@
         </div>
       </div>
 
-      <!-- محتوى بطاقة الأدعية -->
       <div id="view-dua" class="subview">
         <button class="back-btn" type="button">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -987,7 +962,6 @@
         </div>
       </div>
 
-      <!-- محتوى بطاقة الأذكار -->
       <div id="view-adhkar" class="subview">
         <button class="back-btn" type="button">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1007,7 +981,6 @@
       </div>
     </section>
 
-    <!-- 2. مواقيت الصلاة -->
     <section id="prayers" class="panel">
       <div class="card">
         <div class="card-head"><h2 class="card-title">مواقيت الصلاة (الخرطوم ومكة المكرمة)</h2></div>
@@ -1019,7 +992,6 @@
       </div>
     </section>
 
-    <!-- 3. الإنجاز اليومي -->
     <section id="daily" class="panel">
       <div class="card">
         <div class="card-head">
@@ -1036,7 +1008,6 @@
       </div>
     </section>
 
-    <!-- 4. التقرير الكامل -->
     <section id="report" class="panel">
       <div class="card">
         <div class="card-head"><h2 class="card-title">التقرير الكامل للطاعات اليومية</h2></div>
@@ -1045,7 +1016,6 @@
     </section>
   </main>
 
-  <!-- نافذة الضغط المطول على الآية -->
   <div id="bookmark-modal-backdrop" class="bookmark-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bookmark-modal-title">
     <div class="bookmark-modal">
       <h4 id="bookmark-modal-title">علامة القراءة</h4>
@@ -1057,23 +1027,11 @@
     </div>
   </div>
 
-  <footer>رفيقي في رمضان - صدقة جارية ورفيق يومي للطاعة</footer>
+  <footer>رفيقي في رمضان — صدقة جارية ورفيق يومي للطاعة.</footer>
 
   <script>
     (function () {
       "use strict";
-
-      const storage = {
-        get(key) {
-          try { return localStorage.getItem(key); } catch (e) { return null; }
-        },
-        set(key, val) {
-          try { localStorage.setItem(key, val); } catch (e) {}
-        },
-        remove(key) {
-          try { localStorage.removeItem(key); } catch (e) {}
-        }
-      };
 
       const now = new Date();
       const todayKey = [
@@ -1096,10 +1054,10 @@
       }
 
       function getReports() {
-        try { return JSON.parse(storage.get("rafiq_reports_v2") || "{}"); } catch (e) { return {}; }
+        try { return JSON.parse(localStorage.getItem("rafiq_reports_v2") || "{}"); } catch (e) { return {}; }
       }
       function saveReports(reports) {
-        storage.set("rafiq_reports_v2", JSON.stringify(reports));
+        try { localStorage.setItem("rafiq_reports_v2", JSON.stringify(reports)); } catch (e) {}
       }
       function ensureTodayReport() {
         const reports = getReports();
@@ -1110,21 +1068,21 @@
         return reports;
       }
 
-      /* الوضع الداكن / الفاتح */
       const themeToggle = document.getElementById("theme-toggle");
       const themeLabel = document.getElementById("theme-label");
       function setTheme(theme) {
         const next = theme === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", next);
-        themeLabel.textContent = next === "light" ? "داكن" : "فاتح";
-        storage.set("rafiq_theme", next);
+        themeLabel.textContent = next === "light" ? "الوضع الداكن" : "الوضع الفاتح";
+        try { localStorage.setItem("rafiq_theme", next); } catch (e) {}
       }
-      setTheme(storage.get("rafiq_theme") || "dark");
+      let savedTheme = "dark";
+      try { savedTheme = localStorage.getItem("rafiq_theme") || "dark"; } catch (e) {}
+      setTheme(savedTheme);
       themeToggle.addEventListener("click", () => {
         setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
 
-      /* الاسم والترحيب */
       const nameGate = document.getElementById("name-gate");
       const dashboard = document.getElementById("dashboard");
       const nameForm = document.getElementById("name-form");
@@ -1147,29 +1105,28 @@
         nameInput.focus();
       }
 
-      const savedName = (storage.get("rafiq_user_name") || "").trim();
-      if (savedName) showDashboard(savedName);
+      let savedName = "";
+      try { savedName = localStorage.getItem("rafiq_user_name") || ""; } catch (e) {}
+      if (savedName.trim()) showDashboard(savedName.trim());
 
       nameForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const clean = nameInput.value.trim();
         if (!clean) return;
-        storage.set("rafiq_user_name", clean);
+        try { localStorage.setItem("rafiq_user_name", clean); } catch (e) {}
         showDashboard(clean);
       });
 
       editNameHeader.addEventListener("click", () => {
-        showGate(storage.get("rafiq_user_name") || "");
+        let current = "";
+        try { current = localStorage.getItem("rafiq_user_name") || ""; } catch (e) {}
+        showGate(current);
       });
 
-      /* التاريخ الهجري والميلادي */
       const gregorianEl = document.getElementById("gregorian-date");
       const hijriEls = document.querySelectorAll(".hijri-sync");
 
-      function setHijriText(val) {
-        hijriEls.forEach((el) => { el.textContent = val; });
-        storage.set("rafiq_hijri_cache", val);
-      }
+      function setHijriText(val) { hijriEls.forEach((el) => { el.textContent = val; }); }
 
       try {
         gregorianEl.textContent = new Intl.DateTimeFormat("ar-SA-u-ca-gregory", {
@@ -1177,23 +1134,32 @@
         }).format(now);
       } catch (e) { gregorianEl.textContent = now.toLocaleDateString("ar"); }
 
-      const cachedHijri = storage.get("rafiq_hijri_cache");
-      if (cachedHijri) {
-        hijriEls.forEach((el) => { el.textContent = cachedHijri; });
-      }
-
       try {
         setHijriText(new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
           day: "numeric", month: "long", year: "numeric"
         }).format(now));
-      } catch (e) {
-        if (!cachedHijri) hijriEls.forEach((el) => { el.textContent = "—"; });
+      } catch (e) { setHijriText("—"); }
+
+      /* البطاقة الديناميكية المجمدة بلا نت */
+      const NOTICE_URL = "https://raw.githubusercontent.com/Flahaljary/Flah-android/main/www/notice.json";
+      const NOTICE_SNAPSHOT_KEY = "rafiq_notice_snapshot_v1";
+      const DEFAULT_TARGET = "2027-02-08T00:00:00Z";
+      let noticeTimer = null;
+      let frozenDiffMs = null;
+      let currentNotice = {
+        enabled: true,
+        mode: "countdown",
+        targetDate: DEFAULT_TARGET,
+        countdownLabel: "العد التنازلي لرمضان 2027"
+      };
+
+      function getTargetMs(targetIso) {
+        const parsed = new Date(targetIso || DEFAULT_TARGET).getTime();
+        return Number.isNaN(parsed) ? new Date(DEFAULT_TARGET).getTime() : parsed;
       }
 
-      /* عداد رمضان 2027 التنازلي */
-      const ramadan2027Target = new Date("2027-02-08T00:00:00Z").getTime();
-      function updateCountdown() {
-        const diff = Math.max(0, ramadan2027Target - Date.now());
+      function paintCountdownFromDiff(diffMs) {
+        const diff = Math.max(0, diffMs);
         const d = String(Math.floor(diff / 86400000)).padStart(2, "0");
         const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
         const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
@@ -1203,10 +1169,168 @@
         document.querySelectorAll(".cd-mins").forEach((el) => { el.textContent = m; });
         document.querySelectorAll(".cd-secs").forEach((el) => { el.textContent = s; });
       }
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
 
-      /* البطاقات المربعة في الرئيسية */
+      function stopAndFreezeCountdown() {
+        if (noticeTimer) {
+          clearInterval(noticeTimer);
+          noticeTimer = null;
+        }
+        if ((currentNotice.mode || "countdown") === "countdown" && currentNotice.enabled !== false) {
+          frozenDiffMs = Math.max(0, getTargetMs(currentNotice.targetDate) - Date.now());
+          paintCountdownFromDiff(frozenDiffMs);
+        }
+      }
+
+      function safeHref(url) {
+        const raw = String(url || "").trim();
+        if (/^https?:\/\//i.test(raw)) return raw;
+        return "";
+      }
+
+      function renderNoticeSnapshot(notice, allowTick) {
+        currentNotice = Object.assign({
+          enabled: true,
+          mode: "countdown",
+          targetDate: DEFAULT_TARGET,
+          countdownLabel: "العد التنازلي لرمضان 2027"
+        }, notice || {});
+
+        if (noticeTimer) {
+          clearInterval(noticeTimer);
+          noticeTimer = null;
+        }
+
+        const containers = document.querySelectorAll(".countdown-card .remote-card-content");
+
+        if (currentNotice.enabled === false) {
+          containers.forEach((box) => { box.style.display = "none"; });
+          return;
+        }
+
+        const mode = currentNotice.mode || "countdown";
+        if (mode === "greeting" || mode === "message") {
+          frozenDiffMs = null;
+          containers.forEach((box) => {
+            box.style.display = "";
+            box.innerHTML = "";
+            if (currentNotice.badge) {
+              const badge = document.createElement("div");
+              badge.className = "gate-badge";
+              badge.textContent = String(currentNotice.badge);
+              box.appendChild(badge);
+            }
+            const heading = document.createElement("div");
+            heading.className = "countdown-heading";
+            heading.textContent = String(currentNotice.title || (mode === "greeting" ? "تهنئة مباركة" : "تذكير إسلامي"));
+            box.appendChild(heading);
+            if (currentNotice.body) {
+              const p = document.createElement("p");
+              p.className = "countdown-note";
+              p.style.fontSize = "0.98rem";
+              p.style.color = "var(--text)";
+              p.style.margin = "0.45rem 0 0.85rem";
+              p.textContent = String(currentNotice.body);
+              box.appendChild(p);
+            }
+            const href = safeHref(currentNotice.buttonUrl);
+            if (currentNotice.buttonText && href) {
+              const a = document.createElement("a");
+              a.href = href;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              a.className = "small-btn";
+              a.style.display = "inline-block";
+              a.style.textDecoration = "none";
+              a.textContent = String(currentNotice.buttonText);
+              box.appendChild(a);
+            }
+          });
+          return;
+        }
+
+        containers.forEach((box) => {
+          box.style.display = "";
+          box.innerHTML = "";
+
+          const heading = document.createElement("div");
+          heading.className = "countdown-heading";
+          heading.textContent = String(currentNotice.countdownLabel || "العد التنازلي لرمضان 2027");
+          box.appendChild(heading);
+
+          const grid = document.createElement("div");
+          grid.className = "countdown-grid";
+          [
+            ["cd-days", "يوم"],
+            ["cd-hours", "ساعة"],
+            ["cd-mins", "دقيقة"],
+            ["cd-secs", "ثانية"]
+          ].forEach(([cls, lbl]) => {
+            const cell = document.createElement("div");
+            cell.className = "time-box";
+            const num = document.createElement("div");
+            num.className = `time-num ${cls}`;
+            num.textContent = "00";
+            const label = document.createElement("div");
+            label.className = "time-lbl";
+            label.textContent = lbl;
+            cell.appendChild(num);
+            cell.appendChild(label);
+            grid.appendChild(cell);
+          });
+          box.appendChild(grid);
+
+          const note = document.createElement("p");
+          note.className = "countdown-note";
+          note.textContent = "* التاريخ التقديري لبداية رمضان 2027 (1448 هـ) وقد يتغير ± يوم حسب الرؤية الشرعية.";
+          box.appendChild(note);
+        });
+
+        const targetMs = getTargetMs(currentNotice.targetDate);
+        if (allowTick && navigator.onLine) {
+          frozenDiffMs = null;
+          paintCountdownFromDiff(targetMs - Date.now());
+          noticeTimer = setInterval(() => {
+            if (!navigator.onLine) {
+              stopAndFreezeCountdown();
+              return;
+            }
+            paintCountdownFromDiff(targetMs - Date.now());
+          }, 1000);
+        } else {
+          if (frozenDiffMs === null) {
+            frozenDiffMs = Math.max(0, targetMs - Date.now());
+          }
+          paintCountdownFromDiff(frozenDiffMs);
+        }
+      }
+
+      async function syncNoticeFromGitHub() {
+        if (!navigator.onLine) {
+          stopAndFreezeCountdown();
+          return;
+        }
+        try {
+          const res = await fetch(`${NOTICE_URL}?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          try { localStorage.setItem(NOTICE_SNAPSHOT_KEY, JSON.stringify(data)); } catch (e) {}
+          renderNoticeSnapshot(data, true);
+        } catch (e) {
+          stopAndFreezeCountdown();
+        }
+      }
+
+      let initialSnap = null;
+      try {
+        const rawSnap = localStorage.getItem(NOTICE_SNAPSHOT_KEY);
+        if (rawSnap) initialSnap = JSON.parse(rawSnap);
+      } catch (e) {}
+
+      renderNoticeSnapshot(initialSnap || currentNotice, navigator.onLine);
+      syncNoticeFromGitHub();
+      window.addEventListener("online", syncNoticeFromGitHub);
+      window.addEventListener("offline", stopAndFreezeCountdown);
+
       const homeCardsGrid = document.getElementById("home-cards-grid");
       const subviews = document.querySelectorAll(".subview");
 
@@ -1231,7 +1355,6 @@
         btn.addEventListener("click", resetHomeToCards);
       });
 
-      /* التنقل بين التصنيفات الأربعة */
       const tabBtns = document.querySelectorAll(".tab-btn");
       const panels = document.querySelectorAll(".panel");
       tabBtns.forEach((btn) => {
@@ -1246,12 +1369,11 @@
         });
       });
 
-      /* ختم القرآن */
       const juzGrid = document.getElementById("juz-grid");
       const khatmaPercent = document.getElementById("khatma-percent");
       const khatmaFill = document.getElementById("khatma-fill");
       let doneJuz = [];
-      try { doneJuz = JSON.parse(storage.get("rafiq_juz") || "[]"); } catch (e) { doneJuz = []; }
+      try { doneJuz = JSON.parse(localStorage.getItem("rafiq_juz") || "[]"); } catch (e) { doneJuz = []; }
 
       function renderJuz() {
         juzGrid.innerHTML = "";
@@ -1270,7 +1392,7 @@
               doneJuz.push(i);
               if (!todayJuz.includes(i)) todayJuz.push(i);
             }
-            storage.set("rafiq_juz", JSON.stringify(doneJuz));
+            try { localStorage.setItem("rafiq_juz", JSON.stringify(doneJuz)); } catch (e) {}
             saveReports(reports);
             renderJuz();
           });
@@ -1282,7 +1404,6 @@
       }
       renderJuz();
 
-      /* صلوات اليوم */
       const prayersList = ["الفجر", "الظهر", "العصر", "المغرب", "العشاء", "التراويح"];
       const checklistEl = document.getElementById("prayers-checklist");
       const initReports = ensureTodayReport();
@@ -1314,7 +1435,6 @@
       }
       renderChecklist();
 
-      /* مواقيت الصلاة (أونلاين + كاش محلي) */
       const prayersGrid = document.getElementById("prayers-grid");
       const cityBtns = document.querySelectorAll(".city-btn");
       const cities = {
@@ -1326,49 +1446,32 @@
         ["Asr", "العصر"], ["Maghrib", "المغرب"], ["Isha", "العشاء"]
       ];
 
-      function renderPrayersTimings(t) {
-        prayersGrid.innerHTML = "";
-        pLabels.forEach(([k, lbl]) => {
-          const box = document.createElement("div");
-          box.className = "prayer-box";
-          const n = document.createElement("div");
-          n.textContent = lbl;
-          const tm = document.createElement("div");
-          tm.className = "prayer-time";
-          tm.textContent = (t[k] || "--:--").split(" ")[0];
-          box.appendChild(n);
-          box.appendChild(tm);
-          prayersGrid.appendChild(box);
-        });
-      }
-
       async function loadPrayers(key) {
         const cfg = cities[key];
-        const cacheKey = `rafiq_prayers_${key}`;
-        let cached = null;
-        try { cached = JSON.parse(storage.get(cacheKey) || "null"); } catch (e) { cached = null; }
-
-        if (cached && cached.timings) {
-          renderPrayersTimings(cached.timings);
-        } else {
-          prayersGrid.innerHTML = '<div class="sub-dates">جاري التحميل...</div>';
-        }
-
+        prayersGrid.innerHTML = '<div class="sub-dates">جاري التحميل...</div>';
         try {
           const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(cfg.city)}&country=${encodeURIComponent(cfg.country)}&method=${cfg.method}`);
-          if (!res.ok) throw new Error("network");
           const data = await res.json();
           const t = data.data.timings;
-          storage.set(cacheKey, JSON.stringify({ timings: t, date: todayKey }));
           if (data.data.date && data.data.date.hijri) {
             const h = data.data.date.hijri;
             setHijriText(`${h.day} ${h.month.ar} ${h.year} هـ`);
           }
-          renderPrayersTimings(t);
+          prayersGrid.innerHTML = "";
+          pLabels.forEach(([k, lbl]) => {
+            const box = document.createElement("div");
+            box.className = "prayer-box";
+            const n = document.createElement("div");
+            n.textContent = lbl;
+            const tm = document.createElement("div");
+            tm.className = "prayer-time";
+            tm.textContent = (t[k] || "--:--").split(" ")[0];
+            box.appendChild(n);
+            box.appendChild(tm);
+            prayersGrid.appendChild(box);
+          });
         } catch (e) {
-          if (!cached || !cached.timings) {
-            prayersGrid.innerHTML = '<div class="sub-dates">تعذر جلب المواقيت حالياً (لا يوجد اتصال أو نسخة محفوظة).</div>';
-          }
+          prayersGrid.innerHTML = '<div class="sub-dates">تعذر جلب المواقيت حالياً.</div>';
         }
       }
       cityBtns.forEach((b) => b.addEventListener("click", () => {
@@ -1378,7 +1481,6 @@
       }));
       loadPrayers("khartoum");
 
-      /* المصحف (محلي أولاً بدون إنترنت + fallback للإنترنت) */
       const surahSelect = document.getElementById("surah-select");
       const continueReadingBtn = document.getElementById("continue-reading-btn");
       const mushafBox = document.getElementById("mushaf-box");
@@ -1395,7 +1497,7 @@
 
       let savedBookmark = null;
       try {
-        const raw = storage.get("rafiq_quran_bookmark");
+        const raw = localStorage.getItem("rafiq_quran_bookmark");
         if (raw) savedBookmark = JSON.parse(raw);
       } catch (e) { savedBookmark = null; }
 
@@ -1410,7 +1512,7 @@
 
       let quranScale = 1;
       try {
-        const savedScale = parseFloat(storage.get("rafiq_quran_scale") || "1");
+        const savedScale = parseFloat(localStorage.getItem("rafiq_quran_scale") || "1");
         if (!Number.isNaN(savedScale) && savedScale >= 0.8 && savedScale <= 2.1) quranScale = savedScale;
       } catch (e) {}
 
@@ -1418,7 +1520,7 @@
         const ayahsEl = mushafBox.querySelector(".ayahs");
         if (ayahsEl) ayahsEl.style.setProperty("--quran-scale", String(quranScale));
         zoomLabel.textContent = Math.round(quranScale * 100) + "%";
-        storage.set("rafiq_quran_scale", String(quranScale));
+        try { localStorage.setItem("rafiq_quran_scale", String(quranScale)); } catch (e) {}
       }
 
       zoomInBtn.addEventListener("click", () => {
@@ -1450,7 +1552,7 @@
       modalSaveBtn.addEventListener("click", () => {
         if (!pendingBookmark) return;
         savedBookmark = { ...pendingBookmark };
-        storage.set("rafiq_quran_bookmark", JSON.stringify(savedBookmark));
+        try { localStorage.setItem("rafiq_quran_bookmark", JSON.stringify(savedBookmark)); } catch (e) {}
         updateBookmarkStatus();
         syncBookmarkHighlight();
         closeBookmarkModal();
@@ -1532,7 +1634,7 @@
           ayahsDiv.className = "ayahs";
           ayahsDiv.style.setProperty("--quran-scale", String(quranScale));
 
-          const basmalaRegex = /^[\s\u064B-\u065F\u0670\u06D6-\u06ED]*ب[\u064B-\u065F\u0670]*س[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ه[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ر[\u064B-\u065F\u0670]*ح[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670]*ن[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ر[\u064B-\u065F\u0670]*ح[\u064B-\u065F\u0670]*ي[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670\u06D6-\u06ED]*\s*/u;
+          const basmalaRegex = /^[\s\u064B-\u065F\u0670\u06D6-\u06ED]*ب[\u064B-\u065F\u0670]*س[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ه[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ر[\u064B-\u065F\u0670]*ح[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670\u06E5]*ن[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ر[\u064B-\u065F\u0670]*ح[\u064B-\u065F\u0670]*ي[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670\u06D6-\u06ED]*\s*/u;
 
           let targetEl = null;
 
@@ -1594,7 +1696,7 @@
               if (span.classList.contains("bookmarked")) {
                 span.classList.remove("bookmarked");
                 savedBookmark = null;
-                storage.remove("rafiq_quran_bookmark");
+                try { localStorage.removeItem("rafiq_quran_bookmark"); } catch (e) {}
                 updateBookmarkStatus();
               }
             });
@@ -1631,7 +1733,6 @@
       });
       initSurahs();
 
-      /* بطاقة الأدعية */
       const duas = [
         ["اللهم بلغنا رمضان لا فاقدين ولا مفقودين وأعنا فيه على الصيام والقيام.", 1],
         ["اللهم إنك عفو كريم تحب العفو فاعفُ عني.", 3],
@@ -1660,7 +1761,6 @@
         duaList.appendChild(card);
       });
 
-      /* بطاقة الأذكار */
       const adhkarByCat = {
         prayer: [
           ["أستغفر الله (ثلاثاً). اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام.", 1],
@@ -1717,7 +1817,6 @@
       });
       renderAdhkar("prayer");
 
-      /* التسبيح */
       const tasbihSelect = document.getElementById("tasbih-select");
       const tasbihPhrase = document.getElementById("tasbih-phrase");
       const tasbihBtn = document.getElementById("tasbih-btn");
@@ -1726,7 +1825,8 @@
       const tasbihReset = document.getElementById("tasbih-reset");
 
       let currentCount = 0;
-      let total = parseInt(storage.get("rafiq_tasbih_total") || "0", 10) || 0;
+      let total = 0;
+      try { total = parseInt(localStorage.getItem("rafiq_tasbih_total") || "0", 10) || 0; } catch (e) {}
       tasbihTotalEl.textContent = String(total);
 
       function updateTodayTasbihDisplay() {
@@ -1749,7 +1849,7 @@
         total += 1;
         tasbihBtn.textContent = String(currentCount);
         tasbihTotalEl.textContent = String(total);
-        storage.set("rafiq_tasbih_total", String(total));
+        try { localStorage.setItem("rafiq_tasbih_total", String(total)); } catch (e) {}
 
         const reports = ensureTodayReport();
         if (!reports[todayKey].tasbih) reports[todayKey].tasbih = {};
@@ -1763,7 +1863,6 @@
         tasbihBtn.textContent = "0";
       });
 
-      /* التقرير الكامل */
       const reportContainer = document.getElementById("report-container");
       function renderReport() {
         const reports = ensureTodayReport();
