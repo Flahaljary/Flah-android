@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "www/**"
+      - "!www/notice.json"
       - "package.json"
       - "capacitor.config.json"
       - ".github/workflows/build-android.yml"
