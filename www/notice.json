@@ -1,9 +1,9 @@
 {
   "enabled": true,
-  "mode": "countdown",
-  "badge": "",
-  "title": "",
-  "body": "",
+  "mode": "greeting",
+  "badge": "عيد مبارك",
+  "title": "تقبل الله طاعتكم",
+  "body": "كل عام وأنتم بخير، أعاده الله علينا وعليكم باليمن والبركات.",
   "targetDate": "2027-02-08T00:00:00Z",
   "countdownLabel": "العد التنازلي لرمضان 2027",
   "buttonText": "",
