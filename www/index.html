@@ -275,6 +275,15 @@
     .time-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
     .countdown-note { font-size: 0.8rem; color: var(--muted); }
 
+    /* مودات البطاقة الديناميكية */
+    .remote-card-content { overflow-wrap: anywhere; }
+    .nc-text { font-size: 0.95rem; margin: 0.35rem 0 0.7rem; white-space: pre-line; }
+    .nc-quote { font-family: "Amiri", serif; font-size: 1.3rem; line-height: 2; }
+    .nc-stack { display: flex; flex-direction: column; gap: 0.45rem; margin: 0.5rem 0; }
+    .nc-stack .sub-tab-btn, .nc-stack .stat-pill { border-radius: 12px; }
+    .nc-img { max-width: 100%; border-radius: 12px; margin: 0.4rem 0; }
+    a.small-btn { display: inline-block; text-decoration: none; margin: 0.2rem; white-space: normal; }
+
     .tabs-bar {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1213,14 +1222,18 @@
         document.querySelectorAll(".cd-secs").forEach((el) => { el.textContent = s; });
       }
 
+      const DAILY_MODES = ["iftar", "suhoor"];
+
       function stopAndFreezeCountdown() {
+        /* عداد الإفطار والسحور يعتمد على ساعة الهاتف، فيستمر بلا إنترنت */
+        if (DAILY_MODES.includes(currentNotice.mode)) return;
         if (noticeTimer) {
           clearInterval(noticeTimer);
           noticeTimer = null;
-        }
-        if ((currentNotice.mode || "countdown") === "countdown" && currentNotice.enabled !== false) {
-          frozenDiffMs = Math.max(0, getTargetMs(currentNotice.targetDate) - Date.now());
-          paintCountdownFromDiff(frozenDiffMs);
+          if (currentNotice.enabled !== false) {
+            frozenDiffMs = Math.max(0, getTargetMs(currentNotice.targetDate) - Date.now());
+            paintCountdownFromDiff(frozenDiffMs);
+          }
         }
       }
 
@@ -1230,120 +1243,183 @@
         return "";
       }
 
+      const COUNTDOWN_LABELS = {
+        countdown: "العد التنازلي لرمضان 2027",
+        iftar: "باقي على الإفطار",
+        suhoor: "باقي على الإمساك",
+        lastten: "باقي على العشر الأواخر",
+        eid: "باقي على عيد الفطر"
+      };
+      const CARD_TITLES = {
+        message: "تذكير إسلامي", greeting: "تهنئة مباركة", update: "تحديث جديد",
+        image: "إعلان", video: "درس اليوم", links: "روابط مهمة", ayah: "آية اليوم",
+        hadith: "حديث اليوم", dua: "دعاء اليوم", azkar: "أذكار", tasbih: "المسبحة",
+        khatma: "ورد اليوم", quiz: "سؤال اليوم", poll: "تصويت", charity: "تبرع", tip: "نصيحة"
+      };
+
+      function el(tag, cls, text) {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined) node.textContent = String(text);
+        return node;
+      }
+
+      function linkButton(text, url) {
+        const a = el("a", "small-btn", text);
+        a.href = safeHref(url);
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        return a;
+      }
+
+      /* type="button" ضروري لأن إحدى البطاقتين داخل نموذج إدخال الاسم */
+      function actionButton(cls, text) {
+        const b = el("button", cls, text);
+        b.type = "button";
+        return b;
+      }
+
+      function progressBar(value, max) {
+        const track = el("div", "progress-track");
+        const fill = el("div", "progress-fill");
+        fill.style.width = Math.min(100, Math.max(0, (Number(value) / Number(max)) * 100 || 0)) + "%";
+        track.appendChild(fill);
+        return track;
+      }
+
+      function dailyTargetMs(time) {
+        const match = /^(\d{1,2}):(\d{2})/.exec(String(time || ""));
+        if (!match) return Date.now();
+        const t = new Date();
+        t.setHours(Number(match[1]), Number(match[2]), 0, 0);
+        if (t.getTime() <= Date.now()) t.setDate(t.getDate() + 1);
+        return t.getTime();
+      }
+
+      function buildCountdown(box, n, mode) {
+        box.appendChild(el("div", "countdown-heading", n.countdownLabel || COUNTDOWN_LABELS[mode]));
+        const grid = el("div", "countdown-grid");
+        [["cd-days", "يوم"], ["cd-hours", "ساعة"], ["cd-mins", "دقيقة"], ["cd-secs", "ثانية"]].forEach(([cls, lbl]) => {
+          const cell = el("div", "time-box");
+          cell.appendChild(el("div", `time-num ${cls}`, "00"));
+          cell.appendChild(el("div", "time-lbl", lbl));
+          grid.appendChild(cell);
+        });
+        box.appendChild(grid);
+        if (n.body) box.appendChild(el("p", "nc-text", n.body));
+        if (mode === "countdown") {
+          box.appendChild(el("p", "countdown-note", "* التاريخ التقديري لبداية رمضان 2027 (1448 هـ) وقد يتغير ± يوم حسب الرؤية الشرعية."));
+        } else if (mode === "lastten" || mode === "eid") {
+          box.appendChild(el("p", "countdown-note", "* التاريخ تقديري وقد يتغير ± يوم حسب الرؤية الشرعية."));
+        }
+      }
+
+      function buildCard(box, n, mode) {
+        const items = Array.isArray(n.items) ? n.items : [];
+        if (n.badge) box.appendChild(el("div", "gate-badge", n.badge));
+        box.appendChild(el("div", "countdown-heading", n.title || CARD_TITLES[mode]));
+        if (mode === "update" && n.version) box.appendChild(el("div", "gate-badge", "الإصدار " + n.version));
+        if (mode === "image" && safeHref(n.imageUrl)) {
+          const img = el("img", "nc-img");
+          img.src = safeHref(n.imageUrl);
+          img.alt = String(n.title || "صورة");
+          box.appendChild(img);
+        }
+        if (n.body) {
+          const quote = ["ayah", "hadith", "dua", "tasbih"].includes(mode);
+          box.appendChild(el("p", quote ? "nc-text nc-quote" : "nc-text", n.body));
+        }
+        if (n.source) box.appendChild(el("p", "countdown-note", n.source));
+
+        if (mode === "azkar") {
+          const stack = el("div", "nc-stack");
+          items.forEach((x) => stack.appendChild(el("div", "stat-pill", x)));
+          box.appendChild(stack);
+        }
+        if (mode === "quiz" || mode === "poll") {
+          const stack = el("div", "nc-stack");
+          const result = el("p", "countdown-note");
+          items.forEach((x, i) => {
+            const b = actionButton("sub-tab-btn", x);
+            b.addEventListener("click", () => {
+              stack.querySelectorAll("button").forEach((o) => o.classList.remove("active"));
+              b.classList.add("active");
+              result.textContent = mode === "quiz"
+                ? (i + 1 === Number(n.answer) ? "✅ إجابة صحيحة" : "❌ حاول مرة أخرى")
+                : "تم اختيارك (لا يُرسل لأي خادم)";
+            });
+            stack.appendChild(b);
+          });
+          box.appendChild(stack);
+          box.appendChild(result);
+        }
+        if (mode === "tasbih") {
+          const max = Number(n.count) || 33;
+          let count = 0;
+          const circle = actionButton("tasbih-circle", "0");
+          circle.addEventListener("click", () => {
+            count = count >= max ? 0 : count + 1;
+            circle.textContent = String(count);
+          });
+          box.appendChild(circle);
+          box.appendChild(el("p", "countdown-note", "من " + max));
+        }
+        if (mode === "khatma") {
+          box.appendChild(progressBar(n.juz, 30));
+          box.appendChild(el("p", "countdown-note", `الجزء ${Number(n.juz) || 0} من 30`));
+        }
+        if (mode === "charity") {
+          box.appendChild(progressBar(n.raised, n.goal));
+          box.appendChild(el("p", "countdown-note", `${Number(n.raised) || 0} من ${Number(n.goal) || 0}`));
+        }
+        if (mode === "video" && safeHref(n.videoUrl)) box.appendChild(linkButton("▶ مشاهدة", n.videoUrl));
+        if (mode === "links" && Array.isArray(n.links)) {
+          const stack = el("div", "nc-stack");
+          n.links.forEach((l) => {
+            if (l && l.text && safeHref(l.url)) stack.appendChild(linkButton(l.text, l.url));
+          });
+          box.appendChild(stack);
+        }
+        if (n.buttonText && safeHref(n.buttonUrl)) box.appendChild(linkButton(n.buttonText, n.buttonUrl));
+      }
+
       function renderNoticeSnapshot(notice, allowTick) {
-        currentNotice = Object.assign({
-          enabled: true,
-          mode: "countdown",
-          targetDate: DEFAULT_TARGET,
-          countdownLabel: "العد التنازلي لرمضان 2027"
-        }, notice || {});
+        const raw = notice || {};
+        const known = Object.prototype.hasOwnProperty;
+        const mode = known.call(COUNTDOWN_LABELS, raw.mode) || known.call(CARD_TITLES, raw.mode) ? raw.mode : "countdown";
+        currentNotice = Object.assign({ enabled: true, targetDate: DEFAULT_TARGET }, raw, { mode });
 
         if (noticeTimer) {
           clearInterval(noticeTimer);
           noticeTimer = null;
         }
+        frozenDiffMs = null;
 
-        const containers = document.querySelectorAll(".countdown-card .remote-card-content");
-
-        if (currentNotice.enabled === false) {
-          containers.forEach((box) => { box.style.display = "none"; });
-          return;
-        }
-
-        const mode = currentNotice.mode || "countdown";
-        if (mode === "greeting" || mode === "message") {
-          frozenDiffMs = null;
-          containers.forEach((box) => {
-            box.style.display = "";
-            box.innerHTML = "";
-            if (currentNotice.badge) {
-              const badge = document.createElement("div");
-              badge.className = "gate-badge";
-              badge.textContent = String(currentNotice.badge);
-              box.appendChild(badge);
-            }
-            const heading = document.createElement("div");
-            heading.className = "countdown-heading";
-            heading.textContent = String(currentNotice.title || (mode === "greeting" ? "تهنئة مباركة" : "تذكير إسلامي"));
-            box.appendChild(heading);
-            if (currentNotice.body) {
-              const p = document.createElement("p");
-              p.className = "countdown-note";
-              p.style.fontSize = "0.95rem";
-              p.style.color = "var(--text)";
-              p.style.margin = "0.35rem 0 0.7rem";
-              p.textContent = String(currentNotice.body);
-              box.appendChild(p);
-            }
-            const href = safeHref(currentNotice.buttonUrl);
-            if (currentNotice.buttonText && href) {
-              const a = document.createElement("a");
-              a.href = href;
-              a.target = "_blank";
-              a.rel = "noopener noreferrer";
-              a.className = "small-btn";
-              a.style.display = "inline-block";
-              a.style.textDecoration = "none";
-              a.textContent = String(currentNotice.buttonText);
-              box.appendChild(a);
-            }
-          });
-          return;
-        }
-
-        containers.forEach((box) => {
-          box.style.display = "";
+        const isCountdown = known.call(COUNTDOWN_LABELS, mode);
+        document.querySelectorAll(".countdown-card .remote-card-content").forEach((box) => {
           box.innerHTML = "";
-
-          const heading = document.createElement("div");
-          heading.className = "countdown-heading";
-          heading.textContent = String(currentNotice.countdownLabel || "العد التنازلي لرمضان 2027");
-          box.appendChild(heading);
-
-          const grid = document.createElement("div");
-          grid.className = "countdown-grid";
-          [
-            ["cd-days", "يوم"],
-            ["cd-hours", "ساعة"],
-            ["cd-mins", "دقيقة"],
-            ["cd-secs", "ثانية"]
-          ].forEach(([cls, lbl]) => {
-            const cell = document.createElement("div");
-            cell.className = "time-box";
-            const num = document.createElement("div");
-            num.className = `time-num ${cls}`;
-            num.textContent = "00";
-            const label = document.createElement("div");
-            label.className = "time-lbl";
-            label.textContent = lbl;
-            cell.appendChild(num);
-            cell.appendChild(label);
-            grid.appendChild(cell);
-          });
-          box.appendChild(grid);
-
-          const note = document.createElement("p");
-          note.className = "countdown-note";
-          note.textContent = "* التاريخ التقديري لبداية رمضان 2027 (1448 هـ) وقد يتغير ± يوم حسب الرؤية الشرعية.";
-          box.appendChild(note);
+          box.style.display = currentNotice.enabled === false ? "none" : "";
+          if (currentNotice.enabled === false) return;
+          if (isCountdown) buildCountdown(box, currentNotice, mode);
+          else buildCard(box, currentNotice, mode);
         });
+        if (currentNotice.enabled === false || !isCountdown) return;
 
-        const targetMs = getTargetMs(currentNotice.targetDate);
-        if (allowTick && navigator.onLine) {
-          frozenDiffMs = null;
-          paintCountdownFromDiff(targetMs - Date.now());
+        const daily = DAILY_MODES.includes(mode);
+        const fixedTarget = getTargetMs(currentNotice.targetDate);
+        const remaining = () => (daily ? dailyTargetMs(currentNotice.time) : fixedTarget) - Date.now();
+
+        paintCountdownFromDiff(remaining());
+        if (daily || (allowTick && navigator.onLine)) {
           noticeTimer = setInterval(() => {
-            if (!navigator.onLine) {
+            if (!daily && !navigator.onLine) {
               stopAndFreezeCountdown();
               return;
             }
-            paintCountdownFromDiff(targetMs - Date.now());
+            paintCountdownFromDiff(remaining());
           }, 1000);
         } else {
-          if (frozenDiffMs === null) {
-            frozenDiffMs = Math.max(0, targetMs - Date.now());
-          }
-          paintCountdownFromDiff(frozenDiffMs);
+          frozenDiffMs = Math.max(0, remaining());
         }
       }
 
