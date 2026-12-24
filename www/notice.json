@@ -1,11 +1,9 @@
 {
   "enabled": true,
-  "mode": "countdown",
-  "badge": "",
-  "title": "",
-  "body": "",
-  "targetDate": "2027-02-08T00:00:00Z",
-  "countdownLabel": "العد التنازلي لرمضان 2027",
+  "mode": "image",
+  "title": "إعلان",
+  "imageUrl": "https://github.com/Flahaljary/Flah-android/blob/main/media/pexels-liana-tril-86841229-14331925.jpg",
+  "body": "ضع رابط صورتك في الحقل",
   "buttonText": "",
   "buttonUrl": "",
   "updatedAt": "2026-12-24"
