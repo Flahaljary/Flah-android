@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "www/**"
+      - "assets/**"
       - "!www/notice.json"
       - "package.json"
       - "capacitor.config.json"
@@ -46,6 +47,14 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+
+      - name: Generate app icons
+        run: |
+          if [ -f assets/logo.png ]; then
+            npx --yes @capacitor/assets generate --android --iconBackgroundColor '#0c1712' --iconBackgroundColorDark '#0c1712' --splashBackgroundColor '#0c1712' --splashBackgroundColorDark '#0c1712'
+          else
+            echo "::warning::assets/logo.png not found, using the default icon"
+          fi
 
       - name: Build Debug APK
         run: |
