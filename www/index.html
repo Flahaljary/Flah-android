@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="رفيقي في رمضان: عد تنازلي لرمضان 2027، التاريخ الهجري، مواقيت الصلاة للخرطوم ومكة، المصحف الشريف، الأدعية، الأذكار، التسبيح، الإنجاز اليومي، والتقرير الكامل." />
   <meta name="theme-color" content="#0d1b14" />
   <title>رفيقي في رمضان</title>
@@ -27,7 +27,8 @@
       --accent: #34d399;
       --mushaf-bg: #102018;
       --mushaf-text: #f7f4ea;
-      --shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      --shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+      --footer-clear: 88px;
     }
 
     [data-theme="light"] {
@@ -44,10 +45,13 @@
       --accent: #0f766e;
       --mushaf-bg: #fcfaf2;
       --mushaf-text: #10241a;
-      --shadow: 0 10px 26px rgba(16, 36, 26, 0.08);
+      --shadow: 0 10px 22px rgba(16, 36, 26, 0.08);
+      --footer-clear: 88px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-padding-bottom: var(--footer-clear); }
 
     body {
       font-family: "Tajawal", system-ui, sans-serif;
@@ -56,10 +60,12 @@
         radial-gradient(circle at 50% 0%, rgba(229, 184, 59, 0.12), transparent 45%),
         repeating-linear-gradient(45deg, var(--bg-pattern) 0, var(--bg-pattern) 1px, transparent 1px, transparent 22px);
       color: var(--text);
-      min-height: 100vh;
-      line-height: 1.7;
+      min-height: 100dvh;
+      line-height: 1.65;
       display: flex;
       flex-direction: column;
+      padding-bottom: var(--footer-clear);
+      overflow-x: hidden;
     }
 
     .icon {
@@ -70,52 +76,53 @@
       flex-shrink: 0;
     }
 
-    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 1rem; }
+    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 0.85rem; }
 
     header {
-      background: rgba(12, 23, 18, 0.9);
+      background: rgba(12, 23, 18, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 40;
+      padding-top: env(safe-area-inset-top);
     }
 
-    [data-theme="light"] header { background: rgba(255, 255, 255, 0.92); }
+    [data-theme="light"] header { background: rgba(255, 255, 255, 0.94); }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
-      padding: 0.8rem 1rem;
+      gap: 0.5rem;
+      padding: 0.72rem 0.9rem;
       flex-wrap: wrap;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--gold);
     }
 
-    .header-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .header-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
 
     .chip-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      padding: 0.42rem 0.85rem;
+      padding: 0.38rem 0.78rem;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.32rem;
     }
 
     .chip-btn:hover { border-color: var(--gold); }
@@ -125,7 +132,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2rem 1rem 4.6rem;
+      padding: 1.4rem 0.9rem 2rem;
     }
 
     .gate-card {
@@ -133,8 +140,8 @@
       max-width: 560px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 1.75rem 1.35rem;
+      border-radius: 22px;
+      padding: 1.5rem 1.2rem;
       text-align: center;
       box-shadow: var(--shadow);
     }
@@ -144,33 +151,33 @@
       background: var(--gold-soft);
       border: 1px solid var(--border);
       color: var(--gold);
-      padding: 0.3rem 0.9rem;
+      padding: 0.25rem 0.8rem;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.6rem;
     }
 
     .gate-title {
       font-family: "Amiri", serif;
-      font-size: 2.2rem;
+      font-size: 2.05rem;
       color: var(--gold);
       line-height: 1.3;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
-    .gate-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.15rem; }
+    .gate-desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
 
     .name-input {
       width: 100%;
-      padding: 0.85rem 1rem;
-      border-radius: 14px;
+      padding: 0.8rem 0.95rem;
+      border-radius: 13px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-family: inherit;
-      font-size: 1rem;
-      margin-bottom: 0.85rem;
+      font-size: 0.98rem;
+      margin-bottom: 0.75rem;
       outline: none;
     }
 
@@ -181,79 +188,83 @@
       background: linear-gradient(135deg, var(--gold), var(--gold-2));
       color: #131a14;
       border: none;
-      border-radius: 14px;
-      padding: 0.85rem 1.2rem;
+      border-radius: 13px;
+      padding: 0.8rem 1.1rem;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.1rem;
     }
 
-    main { flex: 1; padding: 2.35rem 0 4.6rem; display: none; }
+    main {
+      flex: 1;
+      padding: 1.35rem 0 2.5rem;
+      display: none;
+    }
     main.active { display: block; }
 
-    .hero-welcome { text-align: center; margin-top: 0.45rem; margin-bottom: 1.25rem; }
+    .hero-welcome { text-align: center; margin-top: 0.35rem; margin-bottom: 0.95rem; }
 
     .hero-welcome h1 {
       font-family: "Amiri", serif;
-      font-size: clamp(1.85rem, 4.5vw, 2.65rem);
+      font-size: clamp(1.65rem, 4.4vw, 2.4rem);
       color: var(--text);
-      line-height: 1.35;
+      line-height: 1.3;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       flex-wrap: wrap;
     }
 
     .hero-welcome h1 span { color: var(--gold); }
-    .sub-dates { color: var(--muted); font-size: 0.95rem; margin-top: 0.25rem; }
+    .sub-dates { color: var(--muted); font-size: 0.9rem; margin-top: 0.2rem; }
 
     .countdown-card {
       background: linear-gradient(160deg, var(--surface-2), var(--surface));
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 1.25rem 1rem;
+      border-radius: 20px;
+      padding: 1rem 0.9rem;
       text-align: center;
-      margin-bottom: 1.25rem;
+      margin-bottom: 0.95rem;
       box-shadow: var(--shadow);
     }
 
     .hijri-above {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       background: var(--gold-soft);
       border: 1px solid var(--border);
       color: var(--gold);
-      padding: 0.35rem 1rem;
+      padding: 0.3rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
     }
 
-    .countdown-heading { font-size: 1.12rem; font-weight: 800; margin-bottom: 0.85rem; }
+    .countdown-heading { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.65rem; }
 
     .countdown-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.55rem;
-      max-width: 540px;
-      margin: 0 auto 0.7rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.45rem;
+      max-width: 520px;
+      margin: 0 auto 0.55rem;
       direction: ltr;
     }
 
     .time-box {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.75rem 0.35rem;
+      border-radius: 12px;
+      padding: 0.62rem 0.25rem;
     }
 
     .time-num {
-      font-size: 1.6rem;
+      font-size: 1.4rem;
       font-weight: 800;
       color: var(--gold);
       line-height: 1.1;
@@ -261,18 +272,18 @@
       unicode-bidi: isolate;
     }
 
-    .time-lbl { font-size: 0.84rem; color: var(--muted); margin-top: 0.2rem; }
-    .countdown-note { font-size: 0.82rem; color: var(--muted); }
+    .time-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+    .countdown-note { font-size: 0.8rem; color: var(--muted); }
 
     .tabs-bar {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.4rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.3rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 0.42rem;
-      margin-bottom: 1.25rem;
+      border-radius: 15px;
+      padding: 0.35rem;
+      margin-bottom: 0.95rem;
     }
 
     .tab-btn {
@@ -280,12 +291,14 @@
       border: 1px solid transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: clamp(0.73rem, 2.85vw, 0.88rem);
       font-weight: 700;
-      padding: 0.6rem 0.4rem;
-      border-radius: 12px;
+      padding: 0.54rem 0.2rem;
+      border-radius: 11px;
       cursor: pointer;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tab-btn.active {
@@ -297,48 +310,57 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
+    /* البطاقات الأربع بحجم متناسق + حركة سحب وارتداد ناعمة */
     .home-cards-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-      margin-bottom: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
     }
 
     @media (min-width: 640px) {
-      .home-cards-grid { grid-template-columns: repeat(4, 1fr); }
+      .home-cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
     .mini-square-card {
-      aspect-ratio: 1 / 1;
+      --drag-y: 0px;
+      --drag-scale-x: 1;
+      --drag-scale-y: 1;
+      min-height: 112px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 1.1rem;
+      border-radius: 18px;
+      padding: 0.78rem 0.65rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.75rem;
+      gap: 0.48rem;
       text-align: center;
       color: var(--text);
       font-family: inherit;
-      font-size: 1.08rem;
+      font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transform: translate3d(0, var(--drag-y), 0) scale(var(--drag-scale-x), var(--drag-scale-y));
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, color 0.18s ease;
+      will-change: transform;
+    }
+
+    .mini-square-card.dragging {
+      transition: border-color 0.18s ease, color 0.18s ease;
     }
 
     .mini-square-card:hover {
-      transform: translateY(-3px);
       border-color: var(--gold);
       color: var(--gold);
     }
 
     .mini-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       background: var(--gold-soft);
       border: 1px solid var(--border);
       color: var(--gold);
@@ -347,7 +369,7 @@
       justify-content: center;
     }
 
-    .mini-icon svg { width: 36px; height: 36px; stroke-width: 2.15; }
+    .mini-icon svg { width: 25px; height: 25px; stroke-width: 2.15; }
 
     .subview { display: none; }
     .subview.active { display: block; }
@@ -360,20 +382,20 @@
       border: 1px solid var(--border);
       color: var(--gold);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      padding: 0.48rem 0.95rem;
+      padding: 0.45rem 0.9rem;
       border-radius: 12px;
       cursor: pointer;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.8rem;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.25rem;
-      margin-bottom: 1rem;
+      border-radius: 18px;
+      padding: 1.05rem;
+      margin-bottom: 0.9rem;
       box-shadow: var(--shadow);
     }
 
@@ -381,18 +403,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.8rem;
       gap: 0.5rem;
       flex-wrap: wrap;
     }
 
-    .card-title { font-size: 1.15rem; font-weight: 800; color: var(--gold); }
+    .card-title { font-size: 1.08rem; font-weight: 800; color: var(--gold); }
 
     .sub-tabs {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .sub-tab-btn {
@@ -400,9 +422,9 @@
       border: 1px solid var(--border);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      padding: 0.48rem 0.95rem;
+      padding: 0.44rem 0.85rem;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -418,7 +440,7 @@
       background: var(--surface-2);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .progress-fill {
@@ -430,8 +452,8 @@
 
     .juz-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
-      gap: 0.45rem;
+      grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+      gap: 0.42rem;
     }
 
     .juz-btn {
@@ -439,7 +461,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
-      padding: 0.55rem 0;
+      padding: 0.5rem 0;
       font-family: inherit;
       font-weight: 700;
       cursor: pointer;
@@ -447,7 +469,7 @@
 
     .juz-btn.done { background: var(--gold); color: #121914; border-color: var(--gold); }
 
-    .checklist { display: flex; flex-direction: column; gap: 0.55rem; }
+    .checklist { display: flex; flex-direction: column; gap: 0.5rem; }
 
     .check-item {
       display: flex;
@@ -455,27 +477,27 @@
       justify-content: space-between;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.8rem 1rem;
+      border-radius: 13px;
+      padding: 0.72rem 0.9rem;
       cursor: pointer;
       font-weight: 700;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.96rem;
       color: var(--text);
     }
 
     .check-item.done { border-color: var(--accent); color: var(--accent); }
 
-    .city-row { display: flex; gap: 0.6rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .city-row { display: flex; gap: 0.55rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
     .city-btn {
       flex: 1;
-      min-width: 140px;
+      min-width: 130px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       font-family: inherit;
       font-weight: 700;
-      padding: 0.7rem;
+      padding: 0.65rem;
       border-radius: 12px;
       cursor: pointer;
     }
@@ -483,25 +505,25 @@
 
     .prayers-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 0.65rem;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 0.55rem;
     }
 
     .prayer-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.85rem;
+      border-radius: 13px;
+      padding: 0.75rem 0.5rem;
       text-align: center;
     }
 
-    .prayer-time { font-size: 1.2rem; font-weight: 800; color: var(--gold); direction: ltr; unicode-bidi: isolate; }
+    .prayer-time { font-size: 1.12rem; font-weight: 800; color: var(--gold); direction: ltr; unicode-bidi: isolate; }
 
-    .quran-bar { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
+    .quran-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.9rem; align-items: center; }
     select {
       flex: 1;
-      min-width: 210px;
-      padding: 0.7rem 0.9rem;
+      min-width: 190px;
+      padding: 0.65rem 0.85rem;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -512,40 +534,39 @@
     .zoom-controls {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.28rem 0.45rem;
+      padding: 0.24rem 0.4rem;
     }
 
     .zoom-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--gold);
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
 
-    .zoom-btn:hover { border-color: var(--gold); }
-    .zoom-label { font-size: 0.85rem; font-weight: 700; min-width: 48px; text-align: center; direction: ltr; }
+    .zoom-label { font-size: 0.82rem; font-weight: 700; min-width: 44px; text-align: center; direction: ltr; }
 
     .mushaf-box {
       background: var(--mushaf-bg);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.25rem;
+      border-radius: 15px;
+      padding: 1rem;
     }
 
     .surah-banner {
       text-align: center;
-      padding: 0.75rem 1rem;
-      margin-bottom: 1rem;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.85rem;
       background: var(--gold-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -553,26 +574,26 @@
 
     .surah-banner h3 {
       font-family: "Amiri Quran", serif;
-      font-size: 1.75rem;
+      font-size: 1.6rem;
       font-weight: 400;
       color: var(--gold);
     }
 
-    .surah-banner small { color: var(--muted); font-size: 0.88rem; }
+    .surah-banner small { color: var(--muted); font-size: 0.84rem; }
 
     .basmala {
       font-family: "Amiri Quran", serif;
       text-align: center;
-      font-size: 1.6rem;
+      font-size: 1.48rem;
       color: var(--gold);
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     .ayahs {
       --quran-scale: 1;
       font-family: "Amiri Quran", serif;
-      font-size: calc(clamp(1.35rem, 2.5vw, 1.75rem) * var(--quran-scale));
-      line-height: 2.5;
+      font-size: calc(clamp(1.25rem, 2.5vw, 1.68rem) * var(--quran-scale));
+      line-height: 2.4;
       color: var(--mushaf-text);
       text-align: justify;
       -webkit-user-select: none;
@@ -599,13 +620,13 @@
     .ayah-num {
       display: inline-block;
       font-family: "Tajawal", sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       background: var(--gold-soft);
       color: var(--gold);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.05rem 0.48rem;
-      margin: 0 0.22rem;
+      padding: 0.04rem 0.45rem;
+      margin: 0 0.2rem;
     }
 
     .bookmark-modal-backdrop {
@@ -628,24 +649,24 @@
       background: var(--surface);
       border: 1px solid rgba(52, 211, 153, 0.45);
       border-radius: 20px;
-      padding: 1.25rem;
+      padding: 1.2rem;
       text-align: center;
       box-shadow: var(--shadow);
     }
 
-    .bookmark-modal h4 { color: var(--accent); font-size: 1.08rem; margin-bottom: 0.35rem; }
-    .bookmark-modal p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+    .bookmark-modal h4 { color: var(--accent); font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .bookmark-modal p { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.9rem; }
 
-    .bookmark-actions { display: flex; flex-direction: column; gap: 0.55rem; }
+    .bookmark-actions { display: flex; flex-direction: column; gap: 0.5rem; }
 
     .bookmark-confirm-btn {
       background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff;
       border: none;
       border-radius: 12px;
-      padding: 0.75rem 1rem;
+      padding: 0.72rem 1rem;
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -655,37 +676,37 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.68rem 1rem;
+      padding: 0.65rem 1rem;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .dhikr-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.8rem; }
+    .dhikr-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.7rem; }
     .dhikr-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1rem;
+      border-radius: 15px;
+      padding: 0.9rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.8rem;
+      gap: 0.7rem;
     }
 
     .tasbih-center { text-align: center; max-width: 440px; margin: 0 auto; }
-    .tasbih-phrase { font-family: "Amiri Quran", serif; font-size: 1.9rem; color: var(--gold); margin: 0.8rem 0; }
+    .tasbih-phrase { font-family: "Amiri Quran", serif; font-size: 1.75rem; color: var(--gold); margin: 0.7rem 0; }
     .tasbih-circle {
-      width: 175px;
-      height: 175px;
-      margin: 1rem auto;
+      width: 158px;
+      height: 158px;
+      margin: 0.85rem auto;
       border-radius: 50%;
       background: radial-gradient(circle at top, var(--surface-2), var(--bg));
       border: 4px solid var(--gold);
       color: var(--gold);
       font-family: inherit;
-      font-size: 3rem;
+      font-size: 2.75rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -695,7 +716,7 @@
       color: #121914;
       border: none;
       border-radius: 10px;
-      padding: 0.6rem 1.05rem;
+      padding: 0.56rem 0.95rem;
       font-family: inherit;
       font-weight: 800;
       cursor: pointer;
@@ -706,16 +727,16 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-right: 4px solid var(--gold);
-      border-radius: 16px;
-      padding: 1rem;
-      margin-bottom: 0.85rem;
+      border-radius: 15px;
+      padding: 0.9rem;
+      margin-bottom: 0.75rem;
     }
 
     .report-date {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--gold);
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.5rem;
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -724,33 +745,33 @@
 
     .report-stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 0.5rem;
-      margin-bottom: 0.6rem;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
     }
 
     .stat-pill {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.45rem 0.7rem;
-      font-size: 0.9rem;
+      padding: 0.42rem 0.65rem;
+      font-size: 0.88rem;
     }
 
     .tasbih-log-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      margin-top: 0.4rem;
-      font-size: 0.92rem;
+      gap: 0.32rem;
+      margin-top: 0.35rem;
+      font-size: 0.9rem;
     }
 
     .tasbih-log-list li {
       display: flex;
       justify-content: space-between;
       background: var(--surface);
-      padding: 0.4rem 0.75rem;
+      padding: 0.38rem 0.7rem;
       border-radius: 8px;
       border: 1px solid var(--border);
     }
@@ -761,17 +782,17 @@
       right: 0;
       bottom: 0;
       z-index: 35;
-      background: rgba(12, 23, 18, 0.94);
+      background: rgba(12, 23, 18, 0.96);
       backdrop-filter: blur(10px);
       text-align: center;
-      padding: 0.75rem 1rem;
+      padding: 0.65rem 0.85rem calc(0.65rem + env(safe-area-inset-bottom));
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       border-top: 1px solid var(--border);
     }
 
     [data-theme="light"] footer {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
     }
   </style>
 </head>
@@ -1038,11 +1059,20 @@
     </div>
   </div>
 
-  <footer>رفيقي في رمضان — صدقة جارية ورفيق يومي للطاعة.</footer>
+  <footer id="app-footer">رفيقي في رمضان — صدقة جارية ورفيق يومي للطاعة.</footer>
 
   <script>
     (function () {
       "use strict";
+
+      function syncFooterClearance() {
+        const footer = document.getElementById("app-footer");
+        if (!footer) return;
+        const h = Math.ceil(footer.getBoundingClientRect().height) + 18;
+        document.documentElement.style.setProperty("--footer-clear", `${h}px`);
+      }
+      syncFooterClearance();
+      window.addEventListener("resize", syncFooterClearance);
 
       const now = new Date();
       const todayKey = [
@@ -1106,6 +1136,7 @@
         nameGate.style.display = "none";
         dashboard.classList.add("active");
         editNameHeader.style.display = "inline-flex";
+        syncFooterClearance();
       }
 
       function showGate(currentName) {
@@ -1114,6 +1145,7 @@
         nameGate.style.display = "flex";
         editNameHeader.style.display = "none";
         nameInput.focus();
+        syncFooterClearance();
       }
 
       let savedName = "";
@@ -1237,9 +1269,9 @@
             if (currentNotice.body) {
               const p = document.createElement("p");
               p.className = "countdown-note";
-              p.style.fontSize = "0.98rem";
+              p.style.fontSize = "0.95rem";
               p.style.color = "var(--text)";
-              p.style.margin = "0.45rem 0 0.85rem";
+              p.style.margin = "0.35rem 0 0.7rem";
               p.textContent = String(currentNotice.body);
               box.appendChild(p);
             }
@@ -1350,8 +1382,73 @@
         homeCardsGrid.style.display = "grid";
       }
 
-      document.querySelectorAll(".mini-square-card").forEach((card) => {
+      /* تأثير تمدد/انضغاط ناعم عند السحب لأعلى أو لأسفل مع السماح بتمرير الصفحة */
+      const miniCards = Array.from(document.querySelectorAll(".mini-square-card"));
+      let lastScrollY = window.scrollY;
+      let scrollBounceTimer = null;
+
+      function applyCardPull(card, dy) {
+        const clamped = Math.max(-18, Math.min(18, dy));
+        const ratio = Math.abs(clamped) / 18;
+        const sx = (1 + ratio * 0.035).toFixed(4);
+        const sy = (1 - ratio * 0.045).toFixed(4);
+        card.style.setProperty("--drag-y", `${(clamped * 0.45).toFixed(1)}px`);
+        card.style.setProperty("--drag-scale-x", sx);
+        card.style.setProperty("--drag-scale-y", sy);
+      }
+
+      function resetCardPull(card) {
+        card.classList.remove("dragging");
+        card.style.setProperty("--drag-y", "0px");
+        card.style.setProperty("--drag-scale-x", "1");
+        card.style.setProperty("--drag-scale-y", "1");
+      }
+
+      window.addEventListener("scroll", () => {
+        const currentY = window.scrollY;
+        const delta = currentY - lastScrollY;
+        lastScrollY = currentY;
+        const pull = Math.max(-16, Math.min(16, -delta * 0.9));
+        miniCards.forEach((c) => {
+          if (!c.classList.contains("dragging")) applyCardPull(c, pull);
+        });
+        clearTimeout(scrollBounceTimer);
+        scrollBounceTimer = setTimeout(() => {
+          miniCards.forEach((c) => {
+            if (!c.classList.contains("dragging")) resetCardPull(c);
+          });
+        }, 140);
+      }, { passive: true });
+
+      miniCards.forEach((card) => {
+        let startY = 0;
+        let pulled = false;
+
+        card.addEventListener("pointerdown", (e) => {
+          startY = e.clientY;
+          pulled = false;
+          card.classList.add("dragging");
+        });
+
+        card.addEventListener("pointermove", (e) => {
+          if (!card.classList.contains("dragging")) return;
+          const dy = e.clientY - startY;
+          if (Math.abs(dy) > 4) pulled = true;
+          applyCardPull(card, dy);
+        });
+
+        const finishPull = () => {
+          if (!card.classList.contains("dragging")) return;
+          resetCardPull(card);
+          setTimeout(() => { pulled = false; }, 0);
+        };
+
+        card.addEventListener("pointerup", finishPull);
+        card.addEventListener("pointercancel", finishPull);
+        card.addEventListener("pointerleave", finishPull);
+
         card.addEventListener("click", () => {
+          if (pulled) return;
           homeCardsGrid.style.display = "none";
           subviews.forEach((v) => v.classList.remove("active"));
           const targetId = card.dataset.open;
@@ -1359,11 +1456,15 @@
           if (targetId === "view-quran" && savedBookmark) {
             loadSurah(savedBookmark.surah, savedBookmark.ayah);
           }
+          syncFooterClearance();
         });
       });
 
       document.querySelectorAll(".back-btn").forEach((btn) => {
-        btn.addEventListener("click", resetHomeToCards);
+        btn.addEventListener("click", () => {
+          resetHomeToCards();
+          syncFooterClearance();
+        });
       });
 
       const tabBtns = document.querySelectorAll(".tab-btn");
@@ -1377,6 +1478,7 @@
           document.getElementById(target).classList.add("active");
           if (target === "home") resetHomeToCards();
           if (target === "report") renderReport();
+          syncFooterClearance();
         });
       });
 
