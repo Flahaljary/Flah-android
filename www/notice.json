@@ -1,7 +1,7 @@
 {
   "enabled": true,
-  "mode": "iftar",
-  "countdownLabel": "باقي على الإفطار",
-  "time": "18:00",
+  "mode": "countdown",
+  "countdownLabel": "العد التنازلي لرمضان 2027",
+  "targetDate": "2027-02-08T00:00:00Z",
   "updatedAt": "2026-12-31"
 }
